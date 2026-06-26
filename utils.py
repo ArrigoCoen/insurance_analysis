@@ -8,7 +8,7 @@ def plot_eda(df, target="Response", n_cat=20, bins=30):
     Plot:
     - Numerical columns: distributions by target class.
     - Categorical columns with <= n_cat categories:
-      grouped counts by target.
+      grouped counts by target (and printed text breakdown).
     """
 
     numerical_cols = []
@@ -71,6 +71,11 @@ def plot_eda(df, target="Response", n_cat=20, bins=30):
               .size()
               .unstack(fill_value=0)
         )
+
+        # Print the totals breakdown to the console
+        print(f"\n--- Category Breakdown for: {col} ---")
+        print(counts)
+        print("-" * (32 + len(col)))
 
         counts.plot(
             kind="bar",
